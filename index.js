@@ -7,10 +7,10 @@ const cookieParser = require('cookie-parser');
 const port = process.env.PORT || 3000
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 const { default: axios } = require('axios')
-
+const CLIENT_URL = process.env.CLIENT_URL;
 
 app.use(cors({
-    origin: ['http://localhost:5173'],
+     origin: "https://e-commerce-8ba86.web.app",
     credentials: true
 }));
 app.use(express.json())
@@ -274,7 +274,7 @@ async function run() {
 
             // console.log("isValidPayment", isValidPayment);
             if (data.status !== 'VALID') {
-                res.redirect(`http://localhost:5173/payment/fail`);
+                res.redirect(`${CLIENT_URL}/payment/fail`);
             }
             else {
                 const updatePayment = await paymentCollection.updateOne({
@@ -284,16 +284,16 @@ async function run() {
                         status: "success",
                     }
                 })
-                res.redirect(`http://localhost:5173/payment/success/${data.tran_id}`);
+                res.redirect(`${CLIENT_URL}/payment/success/${data.tran_id}`);
             }
 
         })
 
         app.post('/fail', async (req, res) => {
-            res.redirect(`http://localhost:5173/payment/fail`);
+            res.redirect(`${CLIENT_URL}/payment/fail`);
         })
         app.post('/cancel', async (req, res) => {
-            res.redirect(`http://localhost:5173`);
+            res.redirect(`${CLIENT_URL}`);
         })
 
         //get order from payment Collection
